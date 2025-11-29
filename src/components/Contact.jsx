@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, Linkedin, Github, Code2, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, Code2, Send, Sparkles, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const Contact = () => {
@@ -13,228 +13,186 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: 'Email',
-      value: 'harshatg2004@gmail.com',
-      href: 'mailto:harshatg2004@gmail.com',
-      note: '(Note: Please verify email spelling)',
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91 9113950727',
-      href: 'tel:+919113950727',
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Harsha T G',
-      href: 'https://www.linkedin.com/in/harsha-t-g-07117525b/',
-    },
-    {
-      icon: Github,
-      label: 'GitHub',
-      value: 'Harsha-T-G',
-      href: 'https://github.com/Harsha-T-G',
-    },
-    {
-      icon: Code2,
-      label: 'LeetCode',
-      value: 'harsha__01',
-      href: 'https://leetcode.com/u/harsha__01/',
-    },
+    { icon: Mail, label: 'Email', value: 'harshatg2004@gmail.com', href: 'mailto:harshatg2004@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+91 9113950727', href: 'tel:+919113950727' },
+    { icon: MapPin, label: 'Location', value: 'Bangalore, India', href: null },
   ];
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const validateForm = () => {
-    const { name, email, subject, message } = formData;
-    
-    if (!name.trim()) {
-      toast({ title: 'Name is required', variant: 'destructive' });
-      return false;
-    }
-    
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast({ title: 'Valid email is required', variant: 'destructive' });
-      return false;
-    }
-    
-    if (!subject.trim()) {
-      toast({ title: 'Subject is required', variant: 'destructive' });
-      return false;
-    }
-    
-    if (!message.trim() || message.length < 10) {
-      toast({ title: 'Message must be at least 10 characters', variant: 'destructive' });
-      return false;
-    }
-    
-    return true;
-  };
+  const socialLinks = [
+    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/harsha-t-g-07117525b/', color: 'hover:bg-blue-500' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/Harsha-T-G', color: 'hover:bg-gray-700' },
+    { icon: Code2, label: 'LeetCode', href: 'https://leetcode.com/u/harsha__01/', color: 'hover:bg-amber-500' },
+  ];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!validateForm()) return;
+    if (!formData.name || !formData.email || !formData.message) {
+      toast({ title: 'Please fill all required fields', variant: 'destructive' });
+      return;
+    }
     
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    // Replace with actual submission logic (Formspree, Netlify Forms, etc.)
     await new Promise((resolve) => setTimeout(resolve, 1500));
     
-    toast({
-      title: 'Message Sent!',
-      description: "Thank you for reaching out. I'll get back to you soon!",
-    });
-    
+    toast({ title: 'Message Sent!', description: "Thank you! I'll get back to you soon." });
     setFormData({ name: '', email: '', subject: '', message: '' });
     setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="py-20 bg-secondary/30">
-      <div className="section-container">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-secondary/30 to-background" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">Contact</span>
-          <h2 className="section-title mt-2">Get In Touch</h2>
-          <p className="section-subtitle mx-auto">
-            Have a question or want to work together? I'd love to hear from you!
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
+            <Sparkles size={16} className="text-primary" />
+            <span className="text-sm font-semibold text-primary">Contact</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            Get In Touch
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Have a project in mind? Let's work together!
           </p>
         </div>
 
         <div className="grid lg:grid-cols-5 gap-12">
           {/* Contact Info */}
-          <div className="lg:col-span-2 space-y-6 animate-fade-in">
-            <div className="glass-card rounded-xl p-6">
-              <h3 className="font-semibold text-foreground text-lg mb-6">Contact Information</h3>
+          <div className="lg:col-span-2 space-y-6">
+            {/* Info Card */}
+            <div className="bg-background rounded-2xl p-6 shadow-lg border border-border">
+              <h3 className="font-bold text-foreground text-lg mb-6">Contact Information</h3>
               <div className="space-y-4">
                 {contactInfo.map((item) => {
                   const IconComponent = item.icon;
+                  const Wrapper = item.href ? 'a' : 'div';
                   return (
-                    <a
+                    <Wrapper
                       key={item.label}
-                      href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="flex items-start gap-4 p-3 rounded-lg hover:bg-secondary/50 transition-colors group"
+                      href={item.href || undefined}
+                      target={item.href?.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 p-3 rounded-xl hover:bg-secondary transition-colors group"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                        <IconComponent className="text-primary" size={18} />
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <IconComponent className="text-primary" size={20} />
                       </div>
                       <div>
                         <p className="text-sm text-muted-foreground">{item.label}</p>
                         <p className="font-medium text-foreground">{item.value}</p>
-                        {item.note && (
-                          <p className="text-xs text-muted-foreground mt-1">{item.note}</p>
-                        )}
                       </div>
-                    </a>
+                    </Wrapper>
                   );
                 })}
+              </div>
+
+              {/* Social Links */}
+              <div className="mt-6 pt-6 border-t border-border">
+                <p className="text-sm text-muted-foreground mb-4">Connect with me</p>
+                <div className="flex gap-3">
+                  {socialLinks.map((social) => {
+                    const IconComponent = social.icon;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground ${social.color} hover:text-white transition-all duration-300`}
+                        aria-label={social.label}
+                      >
+                        <IconComponent size={20} />
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
             {/* Availability Card */}
-            <div className="glass-card rounded-xl p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                <span className="font-medium text-foreground">Available for Work</span>
+            <div className="bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl p-6 border border-primary/20">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span className="font-semibold text-foreground">Available for Work</span>
               </div>
               <p className="text-muted-foreground text-sm">
-                I'm currently open to internship opportunities and freelance projects. 
-                Feel free to reach out if you have an interesting project!
+                Open to internship opportunities and freelance projects. Let's build something great together!
               </p>
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-3 animate-fade-in animation-delay-200">
-            <form onSubmit={handleSubmit} className="glass-card rounded-xl p-6 md:p-8">
-              <h3 className="font-semibold text-foreground text-lg mb-6">Send a Message</h3>
+          <div className="lg:col-span-3">
+            <form onSubmit={handleSubmit} className="bg-background rounded-2xl p-8 shadow-lg border border-border">
+              <h3 className="font-bold text-foreground text-lg mb-6">Send a Message</h3>
               
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                    Name *
-                  </label>
+                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">Name *</label>
                   <input
                     type="text"
                     id="name"
-                    name="name"
                     value={formData.name}
-                    onChange={handleInputChange}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                    className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                     required
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                    Email *
-                  </label>
+                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">Email *</label>
                   <input
                     type="email"
                     id="email"
-                    name="email"
                     value={formData.email}
-                    onChange={handleInputChange}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
-                    className="w-full px-4 py-3 bg-background border border-input rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                    className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div className="mb-4">
-                <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
-                  Subject *
-                </label>
+                <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">Subject</label>
                 <input
                   type="text"
                   id="subject"
-                  name="subject"
                   value={formData.subject}
-                  onChange={handleInputChange}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="What's this about?"
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  required
+                  className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
                 />
               </div>
 
               <div className="mb-6">
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Message *
-                </label>
+                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">Message *</label>
                 <textarea
                   id="message"
-                  name="message"
                   value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder="Tell me about your project or question..."
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Tell me about your project..."
                   rows={5}
-                  className="w-full px-4 py-3 bg-background border border-input rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                  className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
                   required
                 />
-                <p className="text-xs text-muted-foreground mt-1">
-                  Minimum 10 characters
-                </p>
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
-                    <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                    <span className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
                     Sending...
                   </>
                 ) : (
