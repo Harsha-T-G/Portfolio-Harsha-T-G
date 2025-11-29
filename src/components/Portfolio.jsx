@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Github, X, MessageCircle, MapPin } from 'lucide-react';
+import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles } from 'lucide-react';
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -9,196 +9,83 @@ const Portfolio = () => {
       id: 1,
       title: 'Web-Chat',
       subtitle: 'Real-Time Chat Application',
-      description: 'A full-stack real-time chat application with user authentication and image sharing capabilities.',
-      image: null, // Replace with actual image path
-      tags: ['Node.js', 'Express', 'MongoDB', 'React', 'Socket.io'],
+      description: 'A full-stack real-time chat application with user authentication, instant messaging, and image sharing capabilities.',
+      gradient: 'from-blue-500 to-purple-500',
       icon: MessageCircle,
+      tags: ['Node.js', 'Express', 'MongoDB', 'React', 'Socket.io'],
       github: 'https://github.com/Harsha-T-G',
-      live: null, // Add live demo link if available
       highlights: [
-        'Implemented user signup/login with secure JWT & bcrypt authentication',
-        'Built real-time one-to-one messaging using Socket.IO',
-        'Integrated Cloudinary for seamless image uploads and storage',
-        'Designed MongoDB schema for users and message storage',
-        'Created RESTful API endpoints with Express.js',
-        'Developed responsive React frontend for seamless user experience',
+        'Implemented secure JWT & bcrypt authentication',
+        'Real-time one-to-one messaging with Socket.IO',
+        'Cloudinary integration for image uploads',
+        'MongoDB schema design for users & messages',
+        'RESTful API endpoints with Express.js',
+        'Responsive React frontend',
       ],
-      techDetails: {
-        frontend: 'React.js with modern hooks and state management',
-        backend: 'Node.js + Express.js REST API',
-        database: 'MongoDB with Mongoose ODM',
-        realtime: 'Socket.IO for bidirectional communication',
-        auth: 'JWT tokens with bcrypt password hashing',
-        storage: 'Cloudinary for image upload and management',
-      },
     },
     {
       id: 2,
       title: 'WorldWise',
       subtitle: 'Track Your Adventures',
-      description: 'An interactive world map application to track visited cities and plan travel adventures.',
-      image: null, // Replace with actual image path
-      tags: ['React.js', 'Leaflet API', 'Context API', 'Vite'],
+      description: 'An interactive world map application to track visited cities, plan travel adventures, and share routes with others.',
+      gradient: 'from-emerald-500 to-cyan-500',
       icon: MapPin,
+      tags: ['React.js', 'Leaflet API', 'Context API', 'Vite'],
       github: 'https://github.com/Harsha-T-G',
-      live: null, // Add live demo link if available
       highlights: [
-        'Interactive world map powered by Leaflet API',
-        'Mark and save visited cities with custom notes',
-        'Share travel routes and adventures with others',
-        'Smooth navigation with React Router',
-        'Efficient state management using Context API & useReducer',
-        'Modern development setup with Vite for fast builds',
+        'Interactive world map with Leaflet API',
+        'Mark and save visited cities with notes',
+        'Share travel routes and adventures',
+        'React Router for seamless navigation',
+        'Context API & useReducer state management',
+        'Fast builds with Vite',
       ],
-      techDetails: {
-        frontend: 'React.js with functional components',
-        routing: 'React Router for seamless navigation',
-        state: 'Context API + useReducer for global state',
-        maps: 'Leaflet.js for interactive map features',
-        build: 'Vite for lightning-fast development',
-        styling: 'CSS Modules for scoped styling',
-      },
     },
   ];
 
-  const ProjectModal = ({ project, onClose }) => (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/50 backdrop-blur-sm animate-fade-in"
-      onClick={onClose}
-    >
-      <div 
-        className="bg-background rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-scale-in"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Modal Header */}
-        <div className="sticky top-0 bg-background border-b border-border p-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-              <project.icon className="text-primary" size={20} />
-            </div>
-            <div>
-              <h3 className="font-bold text-foreground text-xl">{project.title}</h3>
-              <p className="text-muted-foreground text-sm">{project.subtitle}</p>
-            </div>
-          </div>
-          <button 
-            onClick={onClose}
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
-            aria-label="Close modal"
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        {/* Modal Content */}
-        <div className="p-6 space-y-6">
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="skill-badge text-xs">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Description */}
-          <p className="text-muted-foreground leading-relaxed">
-            {project.description}
-          </p>
-
-          {/* Key Features */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-3">Key Features & Highlights</h4>
-            <ul className="space-y-2">
-              {project.highlights.map((highlight, index) => (
-                <li key={index} className="flex items-start gap-2 text-muted-foreground">
-                  <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Technical Details */}
-          <div>
-            <h4 className="font-semibold text-foreground mb-3">Technical Implementation</h4>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {Object.entries(project.techDetails).map(([key, value]) => (
-                <div key={key} className="bg-secondary/50 rounded-lg p-3">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                    {key}
-                  </p>
-                  <p className="text-sm text-foreground">{value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Links */}
-          <div className="flex gap-4 pt-4 border-t border-border">
-            <a 
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-2"
-            >
-              <Github size={18} />
-              View on GitHub
-            </a>
-            {project.live && (
-              <a 
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary inline-flex items-center gap-2"
-              >
-                <ExternalLink size={18} />
-                Live Demo
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <section id="portfolio" className="py-20">
-      <div className="section-container">
+    <section id="portfolio" className="py-24 relative">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">Portfolio</span>
-          <h2 className="section-title mt-2">Featured Projects</h2>
-          <p className="section-subtitle mx-auto">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
+            <Sparkles size={16} className="text-primary" />
+            <span className="text-sm font-semibold text-primary">Portfolio</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            Featured Projects
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             A showcase of my recent work and technical capabilities
           </p>
         </div>
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => {
+          {projects.map((project) => {
             const IconComponent = project.icon;
             return (
-              <article 
+              <div 
                 key={project.id}
-                className="project-card cursor-pointer group animate-fade-in"
-                style={{ animationDelay: `${index * 150}ms` }}
                 onClick={() => setSelectedProject(project)}
+                className="group bg-background rounded-2xl overflow-hidden shadow-lg border border-border hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer"
               >
-                {/* Project Image/Placeholder */}
-                <div className="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center relative overflow-hidden">
-                  <IconComponent size={64} className="text-primary/30" />
-                  <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors" />
+                {/* Project Image/Gradient */}
+                <div className={`h-48 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-black/10" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <IconComponent size={64} className="text-white/30" />
+                  </div>
                   <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="bg-primary text-primary-foreground text-sm px-3 py-1 rounded-full">
-                      View Details
+                    <span className="px-4 py-2 bg-white/90 text-foreground rounded-lg text-sm font-medium shadow-lg">
+                      View Details →
                     </span>
                   </div>
                 </div>
 
-                {/* Project Info */}
+                {/* Content */}
                 <div className="p-6">
-                  <h3 className="font-bold text-foreground text-xl mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-muted-foreground text-sm mb-3">{project.subtitle}</p>
@@ -209,55 +96,38 @@ const Portfolio = () => {
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tags.slice(0, 4).map((tag) => (
-                      <span key={tag} className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded">
+                      <span key={tag} className="px-3 py-1 bg-secondary text-secondary-foreground rounded-lg text-xs font-medium">
                         {tag}
                       </span>
                     ))}
-                    {project.tags.length > 4 && (
-                      <span className="text-xs text-muted-foreground">+{project.tags.length - 4} more</span>
-                    )}
                   </div>
 
                   {/* Links */}
-                  <div className="flex items-center gap-4">
-                    <a 
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 text-sm"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Github size={16} />
-                      GitHub
-                    </a>
-                    {project.live && (
-                      <a 
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1 text-sm"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <ExternalLink size={16} />
-                        Live Demo
-                      </a>
-                    )}
-                  </div>
+                  <a 
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <Github size={16} />
+                    View on GitHub
+                  </a>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
 
-        {/* View More CTA */}
-        <div className="mt-12 text-center animate-fade-in">
+        {/* View All CTA */}
+        <div className="mt-12 text-center">
           <a 
             href="https://github.com/Harsha-T-G"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary inline-flex items-center gap-2"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground rounded-xl font-semibold border border-border hover:border-primary/30 hover:bg-primary/5 transition-all"
           >
-            <Github size={18} />
+            <Github size={20} />
             View All Projects on GitHub
           </a>
         </div>
@@ -265,10 +135,71 @@ const Portfolio = () => {
 
       {/* Project Modal */}
       {selectedProject && (
-        <ProjectModal 
-          project={selectedProject} 
-          onClose={() => setSelectedProject(null)} 
-        />
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/60 backdrop-blur-sm"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div 
+            className="bg-background rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl border border-border"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className={`h-32 bg-gradient-to-br ${selectedProject.gradient} relative`}>
+              <button 
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-4 right-4 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+              >
+                <X size={20} />
+              </button>
+              <div className="absolute -bottom-8 left-6">
+                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${selectedProject.gradient} flex items-center justify-center shadow-xl border-4 border-background`}>
+                  <selectedProject.icon size={28} className="text-white" />
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 pt-12">
+              <h3 className="text-2xl font-bold text-foreground mb-1">{selectedProject.title}</h3>
+              <p className="text-muted-foreground mb-4">{selectedProject.subtitle}</p>
+              
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {selectedProject.tags.map((tag) => (
+                  <span key={tag} className="px-3 py-1 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <p className="text-muted-foreground mb-6">{selectedProject.description}</p>
+
+              {/* Highlights */}
+              <h4 className="font-semibold text-foreground mb-3">Key Features</h4>
+              <ul className="space-y-2 mb-6">
+                {selectedProject.highlights.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-muted-foreground text-sm">
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Actions */}
+              <div className="flex gap-4 pt-4 border-t border-border">
+                <a 
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all"
+                >
+                  <Github size={18} />
+                  View on GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

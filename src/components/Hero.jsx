@@ -1,4 +1,4 @@
-import { ArrowRight, Download, ChevronDown, MapPin, Calendar, Briefcase } from 'lucide-react';
+import { ArrowRight, Download, MapPin, Calendar, Briefcase } from 'lucide-react';
 
 const Hero = () => {
   const scrollToSection = (id) => {
@@ -9,40 +9,50 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 pb-16 relative overflow-hidden">
-      {/* Background decoration */}
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
-      <div className="section-container w-full">
-        <div className="flex flex-col-reverse lg:flex-row gap-12 lg:gap-16 items-center justify-between">
-          {/* Left - Content */}
-          <div className="flex-1 animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full mb-6">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-sm text-muted-foreground">Available for opportunities</span>
+      <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
+        <div className="flex flex-col lg:flex-row gap-16 items-center">
+          {/* Left Content */}
+          <div className="flex-1 w-full lg:w-auto">
+            {/* Status Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-500/10 border border-green-500/20 rounded-full mb-8">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              <span className="text-sm font-medium text-green-600">Available for opportunities</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-4">
+            {/* Main Heading */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] mb-6">
               Hi, I'm{' '}
-              <span className="text-primary">Harsha T G</span>
+              <span className="text-gradient">Harsha T G</span>
             </h1>
 
             <h2 className="text-xl sm:text-2xl text-muted-foreground font-medium mb-6">
-              Computer Science Student & Aspiring Full-Stack Engineer
+              Computer Science Student &{' '}
+              <span className="text-foreground">Aspiring Full-Stack Engineer</span>
             </h2>
 
-            <p className="text-muted-foreground text-lg mb-8 max-w-xl leading-relaxed">
-              Skilled in Java, Web Development, and Problem-Solving. Passionate about building 
-              scalable applications and applying data structures & algorithms to real-world problems.
+            <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
+              Skilled in <span className="text-foreground font-medium">Java</span>, <span className="text-foreground font-medium">Web Development</span>, and <span className="text-foreground font-medium">Problem-Solving</span>. Passionate about building scalable applications.
             </p>
 
-            {/* Tech Stack Pills */}
-            <div className="flex flex-wrap gap-3 mb-8">
-              {['Java', 'React.js', 'Node.js', 'MongoDB'].map((tech) => (
-                <span key={tech} className="skill-badge">
+            {/* Tech Stack */}
+            <div className="flex flex-wrap gap-2 mb-10">
+              {['Java', 'React.js', 'Node.js', 'MongoDB', 'Tailwind'].map((tech) => (
+                <span 
+                  key={tech} 
+                  className="px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium border border-border hover:border-primary/30 transition-colors"
+                >
                   {tech}
                 </span>
               ))}
@@ -52,82 +62,88 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4 mb-12">
               <button 
                 onClick={() => scrollToSection('#portfolio')}
-                className="btn-primary inline-flex items-center gap-2"
+                className="group px-7 py-3.5 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-xl shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-1 flex items-center gap-2"
               >
                 View Portfolio
-                <ArrowRight size={18} />
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <button 
                 onClick={() => scrollToSection('#contact')}
-                className="btn-secondary inline-flex items-center gap-2"
+                className="px-7 py-3.5 bg-secondary text-secondary-foreground rounded-xl font-semibold border-2 border-border hover:border-primary/30 hover:bg-secondary/80 transition-all flex items-center gap-2"
               >
-                Contact Me
+                <Download size={18} />
+                Download CV
               </button>
             </div>
 
             {/* Quick Stats */}
-            <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Calendar size={16} className="text-primary" />
-                <span>B.E. CSE — Expected 2026</span>
+            <div className="flex flex-wrap gap-6 text-sm">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Calendar size={14} className="text-primary" />
+                </div>
+                <span>B.E. CSE — 2026</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-primary" />
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <MapPin size={14} className="text-primary" />
+                </div>
                 <span>Bangalore, India</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Briefcase size={16} className="text-primary" />
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <Briefcase size={14} className="text-accent" />
+                </div>
                 <span>Open to Internships</span>
               </div>
             </div>
           </div>
 
           {/* Right - Profile Image */}
-          <div className="flex-shrink-0 flex justify-center animate-fade-in animation-delay-200">
+          <div className="flex-shrink-0 w-full lg:w-auto flex justify-center">
             <div className="relative">
-              {/* Decorative ring */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 blur-xl scale-110" />
+              {/* Decorative elements */}
+              <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-2xl opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full opacity-20" />
               
-              {/* Profile image container */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-background shadow-2xl ring-1 ring-border">
-                {/* Placeholder - Replace with actual image */}
-                <div className="w-full h-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-primary/20 rounded-full flex items-center justify-center mb-4">
-                      <span className="text-4xl sm:text-5xl font-bold text-primary">H</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground px-4">
-                      Replace with your photo
-                    </p>
+              {/* Profile container */}
+              <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full overflow-hidden border-4 border-background shadow-2xl">
+                {/* Placeholder */}
+                <div className="w-full h-full bg-gradient-to-br from-secondary to-muted flex flex-col items-center justify-center">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center mb-4 shadow-lg">
+                    <span className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white">H</span>
                   </div>
+                  <p className="text-muted-foreground text-sm font-medium">Your Photo Here</p>
                 </div>
-                {/* When you have an actual image, use:
-                <img 
-                  src="/path-to-your-image.jpg" 
-                  alt="Harsha T G — profile photo"
-                  className="w-full h-full object-cover"
-                />
-                */}
               </div>
 
-              {/* Floating badge */}
-              <div className="absolute -bottom-4 -right-4 glass-card rounded-xl px-4 py-3 animate-scale-in animation-delay-500">
-                <p className="text-sm font-semibold text-foreground">Full-Stack Developer</p>
-                <p className="text-xs text-muted-foreground">Web Development</p>
+              {/* Floating Card */}
+              <div className="absolute -bottom-4 left-4 sm:-left-4 bg-background rounded-2xl px-5 py-4 shadow-xl border border-border">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-xl">
+                    💻
+                  </div>
+                  <div>
+                    <p className="font-bold text-foreground text-sm">Full-Stack Dev</p>
+                    <p className="text-xs text-muted-foreground">Web Development</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Experience Badge */}
+              <div className="absolute -top-2 right-4 sm:-right-4 bg-background rounded-xl px-4 py-2 shadow-xl border border-border">
+                <p className="text-2xl font-bold text-primary">2+</p>
+                <p className="text-xs text-muted-foreground">Projects</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
-          <button 
-            onClick={() => scrollToSection('#about')}
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Scroll to about section"
-          >
-            <ChevronDown size={28} />
-          </button>
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block">
+        <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2">
+          <div className="w-1 h-2 bg-muted-foreground/50 rounded-full animate-bounce" />
         </div>
       </div>
     </section>

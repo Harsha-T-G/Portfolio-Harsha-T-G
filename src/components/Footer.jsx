@@ -22,27 +22,32 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-foreground text-background py-12">
-      <div className="section-container">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+    <footer className="bg-foreground text-background relative">
+      {/* Decorative top border */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-background flex items-center justify-center">
-                <span className="text-foreground font-bold text-lg">H</span>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <span className="text-white font-bold text-xl">H</span>
               </div>
-              <span className="font-bold text-xl">Harsha T G</span>
+              <div>
+                <span className="font-bold text-xl text-background">Harsha</span>
+                <span className="font-bold text-xl text-primary"> T G</span>
+              </div>
             </div>
-            <p className="text-background/70 text-sm leading-relaxed">
-              Computer Science student and aspiring Full-Stack Engineer passionate about 
-              building scalable web applications.
+            <p className="text-background/70 leading-relaxed">
+              Computer Science student and aspiring Full-Stack Engineer passionate about building scalable web applications.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <h3 className="font-bold text-lg mb-6 text-background">Quick Links</h3>
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a 
@@ -51,8 +56,9 @@ const Footer = () => {
                       e.preventDefault();
                       document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="text-background/70 hover:text-background transition-colors text-sm"
+                    className="text-background/70 hover:text-background transition-colors inline-flex items-center gap-2 group"
                   >
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                     {link.label}
                   </a>
                 </li>
@@ -62,8 +68,8 @@ const Footer = () => {
 
           {/* Connect */}
           <div>
-            <h3 className="font-semibold text-lg mb-4">Connect</h3>
-            <div className="flex gap-4 mb-4">
+            <h3 className="font-bold text-lg mb-6 text-background">Connect</h3>
+            <div className="flex gap-3 mb-6">
               {socialLinks.map((social) => {
                 const IconComponent = social.icon;
                 return (
@@ -72,10 +78,10 @@ const Footer = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-lg bg-background/10 flex items-center justify-center hover:bg-background/20 transition-colors"
+                    className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center hover:bg-primary transition-colors"
                     aria-label={social.label}
                   >
-                    <IconComponent size={18} />
+                    <IconComponent size={20} />
                   </a>
                 );
               })}
@@ -86,18 +92,20 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-background/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-background/60 text-sm flex items-center gap-1">
-            © {currentYear} Harsha T G. Made with <Heart size={14} className="text-red-400" /> in Bangalore
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-background/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-background/60 text-sm flex items-center gap-2">
+            © {currentYear} Harsha T G. Made with 
+            <Heart size={14} className="text-red-400 fill-red-400" /> 
+            in Bangalore
           </p>
           
           <button
             onClick={scrollToTop}
-            className="w-10 h-10 rounded-lg bg-background/10 flex items-center justify-center hover:bg-background/20 transition-colors"
+            className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center hover:bg-primary transition-colors group"
             aria-label="Scroll to top"
           >
-            <ArrowUp size={18} />
+            <ArrowUp size={20} className="group-hover:-translate-y-1 transition-transform" />
           </button>
         </div>
       </div>
