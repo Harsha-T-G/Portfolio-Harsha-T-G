@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Download } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,7 +17,6 @@ const Header = () => {
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
     { href: '#skills', label: 'Skills' },
-    { href: '#services', label: 'Services' },
     { href: '#portfolio', label: 'Portfolio' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -69,7 +68,7 @@ const Header = () => {
             ))}
           </div>
 
-          {/* Social Links & CTA */}
+          {/* Social Links & Download CV */}
           <div className="hidden md:flex items-center gap-3">
             <a 
               href="https://github.com/Harsha-T-G" 
@@ -90,11 +89,11 @@ const Header = () => {
               <Linkedin size={20} />
             </a>
             <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); scrollToSection('#contact'); }}
-              className="ml-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5"
+              href="#"
+              className="ml-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
-              Hire Me
+              <Download size={16} />
+              Download CV
             </a>
           </div>
 
@@ -122,6 +121,13 @@ const Header = () => {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="#"
+                className="block py-3 px-4 text-primary font-medium"
+              >
+                <Download size={16} className="inline mr-2" />
+                Download CV
+              </a>
               <div className="flex gap-3 pt-4 mt-4 border-t border-border">
                 <a 
                   href="https://github.com/Harsha-T-G" 
