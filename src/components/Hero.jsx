@@ -67,13 +67,14 @@ const Hero = () => {
                 View Portfolio
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
-              <button 
-                onClick={() => scrollToSection('#contact')}
+              <a 
+                href="/Harsha_TG_Resume.pdf"
+                download="Harsha_TG_Resume.pdf"
                 className="px-7 py-3.5 bg-secondary text-secondary-foreground rounded-xl font-semibold border-2 border-border hover:border-primary/30 hover:bg-secondary/80 transition-all flex items-center gap-2"
               >
                 <Download size={18} />
                 Download CV
-              </button>
+              </a>
             </div>
 
             {/* Quick Stats */}
