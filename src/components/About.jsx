@@ -38,10 +38,14 @@ const About = () => {
                 </p>
               </div>
               
-              <button className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
+              <a 
+                href="/Harsha_TG_Resume.pdf"
+                download="Harsha_TG_Resume.pdf"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
+              >
                 <Download size={18} />
                 Download Resume
-              </button>
+              </a>
             </div>
           </div>
 
