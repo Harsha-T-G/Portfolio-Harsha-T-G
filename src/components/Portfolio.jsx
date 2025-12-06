@@ -13,7 +13,7 @@ const Portfolio = () => {
       gradient: 'from-blue-500 to-purple-500',
       icon: MessageCircle,
       tags: ['Node.js', 'Express', 'MongoDB', 'React', 'Socket.io'],
-      github: 'https://github.com/Harsha-T-G',
+      github: 'https://github.com/Harsha-T-G/web-chat',
       highlights: [
         'Implemented secure JWT & bcrypt authentication',
         'Real-time one-to-one messaging with Socket.IO',
@@ -31,7 +31,7 @@ const Portfolio = () => {
       gradient: 'from-emerald-500 to-cyan-500',
       icon: MapPin,
       tags: ['React.js', 'Leaflet API', 'Context API', 'Vite'],
-      github: 'https://github.com/Harsha-T-G',
+      github: 'https://github.com/Harsha-T-G/World-wise-React',
       highlights: [
         'Interactive world map with Leaflet API',
         'Mark and save visited cities with notes',
