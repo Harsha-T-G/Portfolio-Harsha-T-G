@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Mail, Phone, Linkedin, Github, Code2, Send, Sparkles, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const { toast } = useToast();
+  const formRef = useRef();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,11 +35,22 @@ const Contact = () => {
     }
     
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
     
-    toast({ title: 'Message Sent!', description: "Thank you! I'll get back to you soon." });
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
+    try {
+      await emailjs.sendForm(
+        'service_g3bvbgp',
+        'template_50liy2v',
+        formRef.current,
+        '7yJ5Kv0Bn09C2D-gN'
+      );
+      
+      toast({ title: 'Message Sent!', description: "Thank you! I'll get back to you soon." });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      toast({ title: 'Failed to send message', description: 'Please try again later.', variant: 'destructive' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -130,7 +143,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="bg-background rounded-2xl p-8 shadow-lg border border-border">
+            <form ref={formRef} onSubmit={handleSubmit} className="bg-background rounded-2xl p-8 shadow-lg border border-border">
               <h3 className="font-bold text-foreground text-lg mb-6">Send a Message</h3>
               
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
@@ -139,6 +152,7 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
+                    name="user_name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
@@ -151,6 +165,7 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
+                    name="user_email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
@@ -165,6 +180,7 @@ const Contact = () => {
                 <input
                   type="text"
                   id="subject"
+                  name="subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="What's this about?"
@@ -176,6 +192,7 @@ const Contact = () => {
                 <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">Message *</label>
                 <textarea
                   id="message"
+                  name="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell me about your project..."
