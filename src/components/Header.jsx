@@ -89,7 +89,8 @@ const Header = () => {
               <Linkedin size={20} />
             </a>
             <a
-              href="#"
+              href="/Harsha_TG_Resume.pdf"
+              download="Harsha_TG_Resume.pdf"
               className="ml-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
               <Download size={16} />
@@ -122,7 +123,8 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href="#"
+                href="/Harsha_TG_Resume.pdf"
+                download="Harsha_TG_Resume.pdf"
                 className="block py-3 px-4 text-primary font-medium"
               >
                 <Download size={16} className="inline mr-2" />
