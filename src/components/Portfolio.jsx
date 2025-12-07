@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles } from 'lucide-react';
+import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles, Hotel, Car } from 'lucide-react';
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -26,6 +26,24 @@ const Portfolio = () => {
     },
     {
       id: 2,
+      title: 'The Wild Oasis',
+      subtitle: 'Hotel Management System',
+      description: 'A custom-built application for a small boutique hotel with 8 luxurious wooden cabins to manage bookings, cabins, and guests.',
+      gradient: 'from-amber-500 to-orange-500',
+      icon: Hotel,
+      tags: ['React', 'Styled Components', 'Supabase'],
+      github: 'https://github.com/Harsha-T-G',
+      highlights: [
+        'Manage cabins with images, capacity, price, and discounts',
+        'Create, update, and delete cabin records',
+        'Track bookings with arrival/departure dates and status',
+        'Dashboard with sales graphs and stay duration analytics',
+        'Guest management with name, email, and nationality',
+        'Light and dark mode support',
+      ],
+    },
+    {
+      id: 3,
       title: 'WorldWise',
       subtitle: 'Track Your Adventures',
       description: 'An interactive world map application to track visited cities, plan travel adventures, and share routes with others.',
@@ -40,6 +58,24 @@ const Portfolio = () => {
         'React Router for seamless navigation',
         'Context API & useReducer state management',
         'Fast builds with Vite',
+      ],
+    },
+    {
+      id: 4,
+      title: 'IoT Speed Control',
+      subtitle: 'Real-Time Speed Control in Sensitive Zones',
+      description: 'An IoT-based system to monitor and regulate vehicle speeds in sensitive zones like schools, traffic signals, and road curves.',
+      gradient: 'from-rose-500 to-pink-500',
+      icon: Car,
+      tags: ['IoT', 'RFID', 'Microcontrollers', 'Sensors'],
+      github: 'https://github.com/Harsha-T-G',
+      highlights: [
+        'Line-following robotic vehicle implementation',
+        'RFID-based zone detection system',
+        'Automatic speed control in simulated zones',
+        'School areas and traffic signal detection',
+        'Real-time alerts for speed violations',
+        'Automated speed regulation with microcontrollers',
       ],
     },
   ];
