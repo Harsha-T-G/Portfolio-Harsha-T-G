@@ -14,6 +14,7 @@ const Portfolio = () => {
       icon: MessageCircle,
       tags: ['Node.js', 'Express', 'MongoDB', 'React', 'Socket.io'],
       github: 'https://github.com/Harsha-T-G/web-chat',
+      liveUrl: 'https://web-chat-backend.netlify.app',
       highlights: [
         'Implemented secure JWT & bcrypt authentication',
         'Real-time one-to-one messaging with Socket.IO',
@@ -103,16 +104,30 @@ const Portfolio = () => {
                   </div>
 
                   {/* Links */}
-                  <a 
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <Github size={16} />
-                    View on GitHub
-                  </a>
+                  <div className="flex items-center gap-4">
+                    <a 
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      <Github size={16} />
+                      GitHub
+                    </a>
+                    {project.liveUrl && (
+                      <a 
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <ExternalLink size={16} />
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             );
@@ -194,8 +209,19 @@ const Portfolio = () => {
                   className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all"
                 >
                   <Github size={18} />
-                  View on GitHub
+                  GitHub
                 </a>
+                {selectedProject.liveUrl && (
+                  <a 
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-secondary text-secondary-foreground rounded-xl font-semibold border border-border hover:border-primary/30 hover:bg-primary/5 transition-all"
+                  >
+                    <ExternalLink size={18} />
+                    Live Demo
+                  </a>
+                )}
               </div>
             </div>
           </div>
