@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles, Hotel, Car } from 'lucide-react';
+import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles, Hotel, Car, Pizza } from 'lucide-react';
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -7,6 +7,24 @@ const Portfolio = () => {
   const projects = [
     {
       id: 1,
+      title: 'Fast React Pizza',
+      subtitle: 'Pizza Ordering Platform',
+      description: 'A modern web application for ordering pizzas, built with React. Features dynamic menus, cart management, and order tracking with a responsive design.',
+      gradient: 'from-red-500 to-orange-500',
+      icon: Pizza,
+      tags: ['React', 'JavaScript', 'React Router', 'Tailwind CSS'],
+      github: 'https://github.com/Harsha-T-G/react-pizza-shop',
+      liveUrl: 'https://fast-del-pizzas.netlify.app/',
+      highlights: [
+        'Dynamic pizza menus with real-time updates',
+        'Cart management and order tracking',
+        'Client-side navigation with React Router',
+        'Component-based architecture for maintainability',
+        'Mobile responsive design with Tailwind CSS',
+      ],
+    },
+    {
+      id: 2,
       title: 'Web-Chat',
       subtitle: 'Real-Time Chat Application',
       description: 'A full-stack real-time chat application with user authentication, instant messaging, and image sharing capabilities.',
@@ -25,7 +43,7 @@ const Portfolio = () => {
       ],
     },
     {
-      id: 2,
+      id: 3,
       title: 'The Wild Oasis',
       subtitle: 'Hotel Management System',
       description: 'A custom-built application for a small boutique hotel with 8 luxurious wooden cabins to manage bookings, cabins, and guests.',
@@ -44,7 +62,7 @@ const Portfolio = () => {
       ],
     },
     {
-      id: 3,
+      id: 4,
       title: 'WorldWise',
       subtitle: 'Track Your Adventures',
       description: 'An interactive world map application to track visited cities, plan travel adventures, and share routes with others.',
@@ -62,7 +80,7 @@ const Portfolio = () => {
       ],
     },
     {
-      id: 4,
+      id: 5,
       title: 'IoT Speed Control',
       subtitle: 'Real-Time Speed Control in Sensitive Zones',
       description: 'An IoT-based system to monitor and regulate vehicle speeds in sensitive zones like schools, traffic signals, and road curves.',
