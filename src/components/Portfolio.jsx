@@ -81,8 +81,8 @@ const Portfolio = () => {
     },
     {
       id: 5,
-      title: 'IoT Speed Control',
-      subtitle: 'Real-Time Speed Control in Sensitive Zones',
+      title: 'Zone-Based Vehicle Speed Control',
+      subtitle: 'Speed Control in Sensitive Zones',
       description: 'An IoT-based system to monitor and regulate vehicle speeds in sensitive zones like schools, traffic signals, and road curves.',
       gradient: 'from-rose-500 to-pink-500',
       icon: Car,
