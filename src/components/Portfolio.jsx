@@ -32,7 +32,8 @@ const Portfolio = () => {
       gradient: 'from-amber-500 to-orange-500',
       icon: Hotel,
       tags: ['React', 'Styled Components', 'Supabase'],
-      github: 'https://github.com/Harsha-T-G',
+      github: 'https://github.com/Harsha-T-G/the-wild-oasis-the-hotel-rental-web-application-using-react',
+      liveUrl: 'https://the-wild-oasis-rental-hotels.netlify.app/',
       highlights: [
         'Manage cabins with images, capacity, price, and discounts',
         'Create, update, and delete cabin records',
