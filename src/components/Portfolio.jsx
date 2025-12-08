@@ -51,7 +51,6 @@ const Portfolio = () => {
       gradient: 'from-rose-500 to-pink-500',
       icon: Car,
       tags: ['IoT', 'RFID', 'Microcontrollers', 'Sensors'],
-      github: 'https://github.com/Harsha-T-G',
       highlights: [
         'Line-following robotic vehicle implementation',
         'RFID-based zone detection system',
@@ -157,16 +156,18 @@ const Portfolio = () => {
 
                   {/* Links */}
                   <div className="flex items-center gap-3">
-                    <a 
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      <Github size={14} />
-                      GitHub
-                    </a>
+                    {project.github && (
+                      <a 
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <Github size={14} />
+                        GitHub
+                      </a>
+                    )}
                     {project.liveUrl && (
                       <a 
                         href={project.liveUrl}
@@ -254,15 +255,17 @@ const Portfolio = () => {
 
               {/* Actions */}
               <div className="flex gap-4 pt-4 border-t border-border">
-                <a 
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all"
-                >
-                  <Github size={18} />
-                  GitHub
-                </a>
+                {selectedProject.github && (
+                  <a 
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all"
+                  >
+                    <Github size={18} />
+                    GitHub
+                  </a>
+                )}
                 {selectedProject.liveUrl && (
                   <a 
                     href={selectedProject.liveUrl}
