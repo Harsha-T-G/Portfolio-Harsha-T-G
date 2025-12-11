@@ -4,23 +4,19 @@ const Skills = () => {
   const skillCategories = [
     {
       title: 'Programming Languages',
-      skills: ['Java', 'JavaScript', 'C'],
+      skills: ['Java', 'C-Programming', 'JavaScript'],
     },
     {
       title: 'Web Development',
-      skills: ['React.js', 'Node.js', 'Express.js', 'HTML', 'CSS', 'MongoDB', 'MySQL'],
+      skills: ['HTML', 'CSS', 'MySQL', 'Node.js', 'React.js', 'MongoDB', 'Docker', 'Kubernetes'],
     },
     {
       title: 'Tools & Frameworks',
-      skills: ['Git', 'Tailwind CSS', 'Bootstrap', 'Socket.io', 'Redux', 'Vite', 'Postman'],
+      skills: ['Git', 'Bootstrap', 'Tailwind', 'Postman', 'Cloudinary', 'Redux Toolkit', 'AWS'],
     },
     {
       title: 'CS Fundamentals',
-      skills: ['Data Structures', 'Algorithms', 'DBMS', 'Operating Systems', 'Computer Networking'],
-    },
-    {
-      title: 'Other',
-      skills: ['REST APIs', 'JWT', 'bcrypt', 'Cloudinary', 'Leaflet.js'],
+      skills: ['REST APIs', 'Linux', 'Operating System', 'Database Management System', 'Computer Networking'],
     },
   ];
 
