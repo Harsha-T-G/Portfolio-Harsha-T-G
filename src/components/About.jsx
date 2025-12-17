@@ -57,13 +57,35 @@ const About = () => {
                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center flex-shrink-0 group-hover:from-primary/20 group-hover:to-primary/10 transition-colors">
                   <GraduationCap className="text-primary" size={26} />
                 </div>
-                <div>
-                  <h3 className="font-bold text-foreground text-lg mb-1">Education</h3>
-                  <p className="font-medium text-foreground">B.E. in Computer Science & Engineering</p>
-                  <p className="text-muted-foreground text-sm">Dr. Ambedkar Institute of Technology, Bangalore</p>
-                  <span className="inline-block mt-2 px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
-                    Expected 2026
-                  </span>
+                <div className="flex-1">
+                  <h3 className="font-bold text-foreground text-lg mb-3">Education</h3>
+                  
+                  {/* B.E. */}
+                  <div className="mb-4">
+                    <p className="font-medium text-foreground">B.E. in Computer Science & Engineering</p>
+                    <p className="text-muted-foreground text-sm">Dr. Ambedkar Institute of Technology, Bangalore</p>
+                    <span className="inline-block mt-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
+                      Expected 2026
+                    </span>
+                  </div>
+                  
+                  {/* PUC */}
+                  <div className="mb-4 pt-3 border-t border-border/50">
+                    <p className="font-medium text-foreground">PUC (PCMB)</p>
+                    <p className="text-muted-foreground text-sm">Vidyanidhi Independent PU College, Doddaballapur</p>
+                    <span className="inline-block mt-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
+                      95.5% • 2022
+                    </span>
+                  </div>
+                  
+                  {/* SSLC */}
+                  <div className="pt-3 border-t border-border/50">
+                    <p className="font-medium text-foreground">SSLC</p>
+                    <p className="text-muted-foreground text-sm">Karnataka Public School, Thyamagonlu</p>
+                    <span className="inline-block mt-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
+                      97.12% • 2020
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
