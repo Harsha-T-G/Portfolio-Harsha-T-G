@@ -116,20 +116,20 @@ const Portfolio = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {projects.map((project) => {
             const IconComponent = project.icon;
             return (
               <div 
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className="group bg-background rounded-lg overflow-hidden shadow-sm border border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                className="group bg-background rounded-xl overflow-hidden shadow-md border border-border hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
               >
                 {/* Project Header */}
-                <div className={`h-20 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                <div className={`h-28 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
                   <div className="absolute inset-0 bg-black/10" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <IconComponent size={32} className="text-white/30" />
+                    <IconComponent size={36} className="text-white/30" />
                   </div>
                   <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <span className="px-2 py-1 bg-white/90 text-foreground rounded text-xs font-medium shadow-lg">
@@ -143,11 +143,11 @@ const Portfolio = () => {
                   <h3 className="text-sm font-bold text-foreground mb-0.5 group-hover:text-primary transition-colors line-clamp-1">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground text-xs mb-2">{project.subtitle}</p>
+                  <p className="text-muted-foreground text-xs mb-2 line-clamp-1">{project.subtitle}</p>
                   
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1 mb-2">
-                    {project.tags.slice(0, 3).map((tag) => (
+                    {project.tags.slice(0, 2).map((tag) => (
                       <span key={tag} className="px-1.5 py-0.5 bg-secondary text-secondary-foreground rounded text-[10px] font-medium">
                         {tag}
                       </span>
@@ -162,9 +162,9 @@ const Portfolio = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-primary transition-colors"
                       >
-                        <Github size={12} />
+                        <Github size={11} />
                         GitHub
                       </a>
                     )}
@@ -174,9 +174,9 @@ const Portfolio = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-primary transition-colors"
                       >
-                        <ExternalLink size={12} />
+                        <ExternalLink size={11} />
                         Demo
                       </a>
                     )}
