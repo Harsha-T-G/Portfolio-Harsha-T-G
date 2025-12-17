@@ -65,7 +65,7 @@ const About = () => {
                     <p className="font-medium text-foreground">B.E. in Computer Science & Engineering</p>
                     <p className="text-muted-foreground text-sm">Dr. Ambedkar Institute of Technology, Bangalore</p>
                     <span className="inline-block mt-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
-                      Expected 2026
+                      CGPA: 9.20 • Expected 2026
                     </span>
                   </div>
                   
@@ -81,7 +81,7 @@ const About = () => {
                   {/* SSLC */}
                   <div className="pt-3 border-t border-border/50">
                     <p className="font-medium text-foreground">SSLC</p>
-                    <p className="text-muted-foreground text-sm">Karnataka Public School, Thyamagonlu</p>
+                    <p className="text-muted-foreground text-sm">Karnataka Public School, Thyamagondlu</p>
                     <span className="inline-block mt-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
                       97.12% • 2020
                     </span>
