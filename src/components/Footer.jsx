@@ -93,7 +93,13 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-background/10 flex items-center justify-end">
+        <div className="pt-8 border-t border-background/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-background/60 text-sm flex items-center gap-2">
+            © {currentYear} Harsha T G. Made with 
+            <Heart size={14} className="text-red-400 fill-red-400" /> 
+            in Bangalore
+          </p>
+          
           <button
             onClick={scrollToTop}
             className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center hover:bg-primary transition-colors group"
