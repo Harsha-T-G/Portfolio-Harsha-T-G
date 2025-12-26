@@ -1,24 +1,32 @@
-import { Heart, Github, Linkedin, Code2, ArrowUp } from 'lucide-react';
+import { Heart, Github, Linkedin, Code2, ArrowUp } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const quickLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#portfolio', label: 'Portfolio' },
-    { href: '#contact', label: 'Contact' },
+    { href: "#home", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#skills", label: "Skills" },
+    { href: "#portfolio", label: "Portfolio" },
+    { href: "#contact", label: "Contact" },
   ];
 
   const socialLinks = [
-    { href: 'https://github.com/Harsha-T-G', icon: Github, label: 'GitHub' },
-    { href: 'https://www.linkedin.com/in/harsha-t-g-07117525b/', icon: Linkedin, label: 'LinkedIn' },
-    { href: 'https://leetcode.com/u/harsha__01/', icon: Code2, label: 'LeetCode' },
+    { href: "https://github.com/Harsha-T-G", icon: Github, label: "GitHub" },
+    {
+      href: "https://www.linkedin.com/in/harsha-t-g-07117525b/",
+      icon: Linkedin,
+      label: "LinkedIn",
+    },
+    {
+      href: "https://leetcode.com/u/harsha__01/",
+      icon: Code2,
+      label: "LeetCode",
+    },
   ];
 
   return (
@@ -35,26 +43,33 @@ const Footer = () => {
                 <span className="text-white font-bold text-xl">H</span>
               </div>
               <div>
-                <span className="font-bold text-xl text-background">Harsha</span>
+                <span className="font-bold text-xl text-background">
+                  Harsha
+                </span>
                 <span className="font-bold text-xl text-primary"> T G</span>
               </div>
             </div>
             <p className="text-background/70 leading-relaxed">
-              Computer Science student and aspiring Full-Stack Engineer passionate about building scalable web applications.
+              Computer Science student and aspiring Full-Stack Engineer
+              passionate about building scalable web applications.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-6 text-background">Quick Links</h3>
+            <h3 className="font-bold text-lg mb-6 text-background">
+              Quick Links
+            </h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a 
+                  <a
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
+                      document
+                        .querySelector(link.href)
+                        ?.scrollIntoView({ behavior: "smooth" });
                     }}
                     className="text-background/70 hover:text-background transition-colors inline-flex items-center gap-2 group"
                   >
@@ -86,26 +101,25 @@ const Footer = () => {
                 );
               })}
             </div>
-            <p className="text-background/70 text-sm">
-              harshatg2004@gmail.com
-            </p>
+            <p className="text-background/70 text-sm">harshatg2004@gmail.com</p>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-background/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-background/60 text-sm flex items-center gap-2">
-            © {currentYear} Harsha T G. Made with 
-            <Heart size={14} className="text-red-400 fill-red-400" /> 
-            in Bangalore
+            © {currentYear} Harsha T G
           </p>
-          
+
           <button
             onClick={scrollToTop}
             className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center hover:bg-primary transition-colors group"
             aria-label="Scroll to top"
           >
-            <ArrowUp size={20} className="group-hover:-translate-y-1 transition-transform" />
+            <ArrowUp
+              size={20}
+              className="group-hover:-translate-y-1 transition-transform"
+            />
           </button>
         </div>
       </div>
