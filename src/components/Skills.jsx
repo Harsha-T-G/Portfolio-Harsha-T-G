@@ -4,19 +4,27 @@ const Skills = () => {
   const skillCategories = [
     {
       title: 'Programming Languages',
-      skills: ['Java', 'C-Programming', 'JavaScript'],
+      skills: ['Java', 'C', 'JavaScript', 'SQL'],
     },
     {
-      title: 'Web Development',
-      skills: ['HTML', 'CSS', 'MySQL', 'Node.js', 'React.js', 'MongoDB', 'Docker', 'Kubernetes'],
+      title: 'Backend & Frameworks',
+      skills: ['Spring Boot', 'Spring MVC', 'Spring Data JPA', 'Spring Security', 'REST APIs', 'Node.js', 'Express.js'],
     },
     {
-      title: 'Tools & Frameworks',
-      skills: ['Git', 'Bootstrap', 'Tailwind', 'Postman', 'Cloudinary', 'Redux Toolkit', 'AWS'],
+      title: 'Web Technologies',
+      skills: ['HTML', 'CSS', 'React.js'],
     },
     {
-      title: 'CS Fundamentals',
-      skills: ['REST APIs', 'Linux', 'Operating System', 'Database Management System', 'Computer Networking'],
+      title: 'Databases',
+      skills: ['MySQL', 'MongoDB', 'Supabase'],
+    },
+    {
+      title: 'Tools & Platforms',
+      skills: ['Git', 'GitLab', 'Docker', 'Kubernetes', 'ArgoCD', 'Rundeck', 'Postman', 'Grafana', 'Jira', 'RabbitMQ', 'Cloudinary'],
+    },
+    {
+      title: 'Core CS Concepts',
+      skills: ['DSA', 'Operating Systems', 'DBMS', 'Computer Networks'],
     },
   ];
 

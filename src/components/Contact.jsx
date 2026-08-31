@@ -1,7 +1,12 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Mail, Phone, Linkedin, Github, Code2, Send, Sparkles, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import emailjs from '@emailjs/browser';
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_g3bvbgp';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_50liy2v';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '7yJ5Kv0Bn09C2D-gN';
+const OWNER_EMAIL = 'harshatg2004@gmail.com';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -13,6 +18,12 @@ const Contact = () => {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (EMAILJS_PUBLIC_KEY) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+  }, []);
 
   const contactInfo = [
     { icon: Mail, label: 'Email', value: 'harshatg2004@gmail.com', href: 'mailto:harshatg2004@gmail.com' },
@@ -26,28 +37,47 @@ const Contact = () => {
     { icon: Code2, label: 'LeetCode', href: 'https://leetcode.com/u/harsha__01/', color: 'hover:bg-amber-500' },
   ];
 
+  const openMailtoFallback = () => {
+    const subject = encodeURIComponent(formData.subject || `Portfolio contact from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.email || !formData.message) {
       toast({ title: 'Please fill all required fields', variant: 'destructive' });
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     try {
-      await emailjs.sendForm(
-        'service_g3bvbgp',
-        'template_50liy2v',
+      const response = await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
         formRef.current,
-        '7yJ5Kv0Bn09C2D-gN'
+        { publicKey: EMAILJS_PUBLIC_KEY }
       );
-      
+
+      if (response?.status !== 200) {
+        throw new Error(response?.text || `EmailJS returned status ${response?.status}`);
+      }
+
       toast({ title: 'Message Sent!', description: "Thank you! I'll get back to you soon." });
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
-      toast({ title: 'Failed to send message', description: 'Please try again later.', variant: 'destructive' });
+      const detail = error?.text || error?.message || 'Unknown error';
+      console.error('EmailJS send failed:', error);
+      toast({
+        title: 'Failed to send message',
+        description: `${detail}. Opening your email client as a fallback.`,
+        variant: 'destructive',
+      });
+      openMailtoFallback();
     } finally {
       setIsSubmitting(false);
     }

@@ -28,19 +28,19 @@ const About = () => {
               <h3 className="text-xl font-bold text-foreground mb-4">My Story</h3>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  I'm a Computer Science student at <span className="text-foreground font-medium">Dr. Ambedkar Institute of Technology, Bangalore</span>, with a passion for building efficient and scalable web applications.
+                  I'm a Computer Science student at <span className="text-foreground font-medium">Dr. Ambedkar Institute of Technology, Bangalore</span>, with a passion for building efficient and scalable backend systems.
                 </p>
                 <p>
-                  My journey in programming started with Java and has expanded to include full-stack web development. I enjoy solving complex problems and applying data structures & algorithms to real-world scenarios.
+                  I'm currently a <span className="text-foreground font-medium">Backend Software Engineer Intern at lastminute.com</span>, where I build and maintain Spring Boot microservices on the Global Hotels platform, working with REST APIs, RabbitMQ, and GitOps-based Kubernetes deployments.
                 </p>
                 <p>
-                  When I'm not coding, you'll find me exploring new technologies, participating in coding competitions on LeetCode, or learning about system design.
+                  My journey in programming started with Java and has expanded to include full-stack web development. I enjoy solving complex problems, tracing production issues across microservices, and applying data structures & algorithms to real-world scenarios.
                 </p>
               </div>
               
-              <a 
-                href="/Harsha_TG_Resume.pdf"
-                download="Harsha_TG_Resume.pdf"
+              <a
+                href="/Harsha_T_G.pdf"
+                download="Harsha_T_G.pdf"
                 className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
               >
                 <Download size={18} />

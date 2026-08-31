@@ -38,17 +38,17 @@ const Hero = () => {
             </h1>
 
             <h2 className="text-xl sm:text-2xl text-muted-foreground font-medium mb-6">
-              Computer Science Student &{' '}
-              <span className="text-foreground">Aspiring Full-Stack Engineer</span>
+              Backend Engineer Intern @ lastminute.com &{' '}
+              <span className="text-foreground">Aspiring Software Engineer</span>
             </h2>
 
             <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-lg">
-              Skilled in <span className="text-foreground font-medium">Java</span>, <span className="text-foreground font-medium">Web Development</span>, and <span className="text-foreground font-medium">Problem-Solving</span>. Passionate about building scalable applications.
+              Skilled in <span className="text-foreground font-medium">Java</span>, <span className="text-foreground font-medium">Spring Boot</span>, and <span className="text-foreground font-medium">REST APIs</span>. Passionate about building scalable microservices and backend systems.
             </p>
 
             {/* Tech Stack */}
             <div className="flex flex-wrap gap-2 mb-10">
-              {['Java', 'React.js', 'Node.js', 'MongoDB', 'Tailwind'].map((tech) => (
+              {['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'React.js'].map((tech) => (
                 <span 
                   key={tech} 
                   className="px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium border border-border hover:border-primary/30 transition-colors"
@@ -67,9 +67,9 @@ const Hero = () => {
                 View Portfolio
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
-              <a 
-                href="/Harsha_TG_Resume.pdf"
-                download="Harsha_TG_Resume.pdf"
+              <a
+                href="/Harsha_T_G.pdf"
+                download="Harsha_T_G.pdf"
                 className="px-7 py-3.5 bg-secondary text-secondary-foreground rounded-xl font-semibold border-2 border-border hover:border-primary/30 hover:bg-secondary/80 transition-all flex items-center gap-2"
               >
                 <Download size={18} />
@@ -109,33 +109,15 @@ const Hero = () => {
               
               {/* Profile container */}
               <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full overflow-hidden border-4 border-background shadow-2xl">
-                {/* Placeholder */}
-                <div className="w-full h-full bg-gradient-to-br from-secondary to-muted flex flex-col items-center justify-center">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center mb-4 shadow-lg">
-                    <span className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white">H</span>
-                  </div>
-                  <p className="text-muted-foreground text-sm font-medium">Your Photo Here</p>
-                </div>
+                <img
+                  src="/harshaprofileimage.jpg"
+                  alt="Harsha T G"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 25%' }}
+                  loading="eager"
+                />
               </div>
 
-              {/* Floating Card */}
-              <div className="absolute -bottom-4 left-4 sm:-left-4 bg-background rounded-2xl px-5 py-4 shadow-xl border border-border">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-xl">
-                    💻
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">Full-Stack Dev</p>
-                    <p className="text-xs text-muted-foreground">Web Development</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Experience Badge */}
-              <div className="absolute -top-2 right-4 sm:-right-4 bg-background rounded-xl px-4 py-2 shadow-xl border border-border">
-                <p className="text-2xl font-bold text-primary">2+</p>
-                <p className="text-xs text-muted-foreground">Projects</p>
-              </div>
             </div>
           </div>
         </div>

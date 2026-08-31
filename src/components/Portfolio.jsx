@@ -1,10 +1,28 @@
 import { useState } from 'react';
-import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles, Hotel, Car, Pizza } from 'lucide-react';
+import { ExternalLink, Github, X, MessageCircle, MapPin, Sparkles, Hotel, Car, Pizza, Briefcase } from 'lucide-react';
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
+    {
+      id: 6,
+      title: 'Job Portal REST API',
+      subtitle: 'Java Spring Boot Backend',
+      description: 'A RESTful backend for a job portal supporting job postings, applications, and user profiles with JWT-based authentication and role-based authorization.',
+      gradient: 'from-teal-500 to-emerald-600',
+      icon: Briefcase,
+      tags: ['Java', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'JWT'],
+      github: 'https://github.com/Harsha-T-G/Job-Portal-Java-Backend',
+      highlights: [
+        'Layered architecture (Controller–Service–Repository) using Spring MVC',
+        'Spring Data JPA with MySQL for persistence',
+        'JWT-based authentication and role-based authorization with Spring Security',
+        'REST best practices with proper HTTP status codes and validation',
+        'Robust exception handling across all endpoints',
+        'Support for job postings, applications, and user profiles',
+      ],
+    },
     {
       id: 1,
       title: 'The Wild Oasis',
